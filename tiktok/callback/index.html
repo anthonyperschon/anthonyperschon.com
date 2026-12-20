@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok | Anthony Perschon</title>
+<meta name="description" content="TikTok sign-in return page.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TikTok | Anthony Perschon">
+<meta property="og:url" content="https://anthonyperschon.com/tiktok/callback/">
+<meta property="og:image" content="https://anthonyperschon.com/og.jpg">
+<link rel="canonical" href="https://anthonyperschon.com/tiktok/callback/">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" sizes="any" href="/assets/brand/ap-mark.svg">
+<meta name="theme-color" content="#0b0e14">
+<style>
+  @font-face { font-family: "Big Shoulders Display"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/big-shoulders-600.woff2") format("woff2"); }
+  @font-face { font-family: "Big Shoulders Display"; font-weight: 800; font-style: normal; font-display: swap; src: url("/fonts/big-shoulders-800.woff2") format("woff2"); }
+  @font-face { font-family: "Figtree"; font-weight: 300 900; font-style: normal; font-display: swap; src: url("/fonts/figtree-variable.woff2") format("woff2"); }
+  :root { --black-ice: #070c12; --frost: #eaf2f7; --slate: #93a4b3; --brand: #06485c; --line: rgba(234,242,247,.13);
+          --display: "Big Shoulders Display"; --body: "Figtree"; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--black-ice); }
+  body { color: var(--frost); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+  .top { display: flex; align-items: center; padding: 20px 0; }
+  .wordmark { display: inline-flex; align-items: center; height: 22px; }
+  .wordmark img { height: 26px; width: auto; }
+  main { padding: 40px 0 72px; border-top: 1px solid var(--line); }
+  h1 { font: 800 34px/1 var(--display); letter-spacing: .02em; text-transform: uppercase; margin-bottom: 10px;
+       padding-bottom: 12px; border-bottom: 3px solid var(--brand); }
+  .date { color: var(--slate); font-size: 14px; margin-bottom: 32px; }
+  h2 { font: 800 22px/1.1 var(--display); letter-spacing: .02em; text-transform: uppercase; margin: 32px 0 10px; }
+  p, li { color: var(--frost); }
+  p + p { margin-top: 12px; }
+  ul { padding-left: 20px; margin-top: 8px; }
+  li + li { margin-top: 6px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--slate); font-size: 14px; }
+  @media (min-width: 700px) { .wrap { padding: 0 32px; } h1 { font-size: 44px; } }
+</style>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search), s = q.get("state") || "", m = /^be-(\d{4,5})-/.exec(s);
+  if (m && (q.get("code") || q.get("error"))) { location.replace("http://127.0.0.1:" + m[1] + "/tiktok/callback" + location.search); return; }
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("msg").textContent = q.get("error") ? "TikTok did not connect. You can close this tab." : "You can close this tab.";
+  });
+})();
+</script>
+</head>
+<body>
+<div class="wrap top"><a class="wordmark" href="/" aria-label="Anthony Perschon, home"><img src="/assets/brand/ap-mark.svg" alt="AP"></a></div>
+<main class="wrap">
+  <h1>TikTok</h1>
+  <p id="msg">Finishing the TikTok sign-in.</p>
+</main>
+<footer class="wrap">Anthony Perschon Fitness LLC</footer>
+</body>
+</html>
